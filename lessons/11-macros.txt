@@ -1,0 +1,317 @@
+===============================================================================
+LESSON 11: MACROS
+===============================================================================
+
+Macros let you record and replay sequences of commands. They're incredibly
+powerful for automating repetitive tasks.
+
+===============================================================================
+RECORDING MACROS
+===============================================================================
+
+  q{register}  - start recording into register
+  q            - stop recording
+  @{register}  - play macro from register
+  @@           - replay last macro
+  {count}@{register} - play macro count times
+
+PRACTICE: Record your first macro
+
+  1. Position cursor at start of line below
+  2. qa - start recording to register 'a'
+  3. I"<ESC>A"<ESC>j - add quotes and move down
+  4. q - stop recording
+  5. @a - replay on next line
+  6. @@ - replay again
+
+  apple
+  banana
+  cherry
+  date
+
+===============================================================================
+BASIC MACRO EXAMPLE
+===============================================================================
+
+Task: Add semicolons to end of lines
+
+  1. qa          - start recording to 'a'
+  2. A;<ESC>j    - append semicolon, move down
+  3. q           - stop recording
+  4. 3@a         - replay 3 times
+
+PRACTICE:
+  const a = 1
+  const b = 2
+  const c = 3
+  const d = 4
+
+===============================================================================
+VIEWING AND EDITING MACROS
+===============================================================================
+
+  :reg a       - view macro in register 'a'
+  "ap         - paste macro as text
+  "ayy        - yank line into register 'a' as macro
+
+You can edit macros:
+1. "ap - paste macro
+2. Edit the text
+3. "ayy - yank back to register
+
+PRACTICE: Record, view, and edit
+
+  1. Record a simple macro
+  2. View it with :reg
+  3. Paste and modify it
+  4. Yank it back and run modified version
+
+===============================================================================
+PRACTICAL MACRO EXAMPLES
+===============================================================================
+
+EXAMPLE 1: Convert to list items
+  qa           - record to 'a'
+  I- <ESC>j    - add bullet, move down
+  q            - stop
+  @a           - replay
+
+  Apple
+  Banana
+  Cherry
+  Date
+
+EXAMPLE 2: Wrap in HTML tags
+  qa                    - record to 'a'
+  I<li><ESC>A</li><ESC>j - wrap in li tags
+  q                     - stop
+
+  Item 1
+  Item 2
+  Item 3
+  Item 4
+
+EXAMPLE 3: Format function calls
+  qa                           - record to 'a'
+  f(a, <ESC>f,a <ESC>f)i <ESC>j - add spaces
+  q                            - stop
+
+  func(a,b,c)
+  func(x,y,z)
+  func(1,2,3)
+
+===============================================================================
+ADVANCED MACRO TECHNIQUES
+===============================================================================
+
+RECURSIVE MACROS:
+Record a macro that calls itself
+
+  qa         - record to 'a'
+  (commands)
+  @a         - call itself
+  q          - stop
+
+This runs until it fails (e.g., end of file)
+
+PRACTICE: Number lines recursively
+  qb
+  I1. <ESC>j
+  @b
+  q
+
+  First line
+  Second line
+  Third line
+
+===============================================================================
+MACRO WITH SEARCH
+===============================================================================
+
+Combine macros with search:
+
+  qa              - record
+  /TODO<CR>       - search for TODO
+  cwDONE<ESC>     - change to DONE
+  q               - stop
+
+PRACTICE: Replace all TODO markers
+
+  TODO: Task one
+  Regular text
+  TODO: Task two
+  More text
+  TODO: Task three
+
+===============================================================================
+APPEND TO MACRO
+===============================================================================
+
+  qA  - append to register 'a' (capital letter)
+
+PRACTICE:
+1. qa, record: I//<ESC>
+2. q - stop
+3. qA - append: A - commented<ESC>
+4. q - stop
+5. @a - runs both parts
+
+  Line 1
+  Line 2
+  Line 3
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Create a numbered list
+Record a macro to transform these into "1. Item", "2. Item", etc.
+
+  Apple
+  Banana
+  Cherry
+  Date
+  Elderberry
+
+EXERCISE 2: Format SQL
+Add proper formatting to these SQL statements:
+
+  select*from users where id=1
+  select*from posts where user_id=2
+  select*from comments where post_id=3
+
+EXERCISE 3: Convert to JSON
+Transform to JSON format: {"key": "value"},
+
+  key1:value1
+  key2:value2
+  key3:value3
+  key4:value4
+
+EXERCISE 4: Extract and format
+Extract numbers and format as: [1], [2], [3]
+
+  Item 1 with text
+  Item 2 with more text
+  Item 3 with even more
+  Item 4 with text
+
+===============================================================================
+MACRO BEST PRACTICES
+===============================================================================
+
+1. START FROM CONSISTENT POSITION
+   - Beginning of line (0 or ^)
+   - First character (^)
+
+2. END IN CONSISTENT POSITION
+   - Ready for next iteration
+   - Usually next line (j)
+
+3. MAKE MACROS ROBUST
+   - Use word boundaries
+   - Avoid assuming content
+   - Handle edge cases
+
+4. TEST BEFORE BULK RUN
+   - Record macro
+   - Test on one line
+   - Then run on many
+
+===============================================================================
+COMPLEX MACRO EXAMPLE
+===============================================================================
+
+Task: Convert functions to arrow functions
+
+Before:
+  function add(a, b) {
+    return a + b;
+  }
+
+Macro sequence:
+  qa
+  /function<CR>
+  cw const<ESC>
+  f(i = <ESC>
+  f)a => {<ESC>
+  q
+
+PRACTICE: Convert these functions
+
+  function multiply(x, y) {
+    return x * y;
+  }
+
+  function divide(a, b) {
+    return a / b;
+  }
+
+===============================================================================
+MACRO REGISTERS
+===============================================================================
+
+Special registers:
+  q: - last command
+  q/ - last search
+  q@ - last macro
+
+Common workflow:
+  qa - quick macro in 'a'
+  qq - quick macro in 'q'
+  qm - macro for modification
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+CHALLENGE 1: Create a table
+Transform list to markdown table:
+
+  Name Age
+  John 25
+  Jane 30
+  Bob 22
+
+  Result:
+  | Name | Age |
+  | John | 25  |
+  | Jane | 30  |
+  | Bob  | 22  |
+
+CHALLENGE 2: Refactor variables
+Change all `var_name` to `varName`:
+
+  var user_name = "John";
+  var user_age = 30;
+  var user_email = "john@example.com";
+  var is_active = true;
+
+CHALLENGE 3: Generate test cases
+Create test blocks for each function:
+
+  add
+  subtract
+  multiply
+  divide
+
+  Result:
+  test('add', () => {
+    // Test implementation
+  });
+
+===============================================================================
+DEBUGGING MACROS
+===============================================================================
+
+If macro doesn't work:
+1. Record again with simpler steps
+2. View with :reg to see commands
+3. Run step by step manually
+4. Check for mode changes (ESC)
+5. Ensure consistent positioning
+
+===============================================================================
+END OF LESSON 11
+===============================================================================
+Macros turn repetitive tasks into single keystrokes - automate everything!

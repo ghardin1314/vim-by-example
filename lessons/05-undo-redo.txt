@@ -1,0 +1,191 @@
+===============================================================================
+LESSON 05: UNDO, REDO, AND REPEAT
+===============================================================================
+
+Mistakes happen! This lesson covers how to undo changes, redo them, and
+repeat commands efficiently.
+
+===============================================================================
+BASIC UNDO AND REDO
+===============================================================================
+
+  u      - undo last change
+  Ctrl+r - redo (undo the undo)
+  U      - undo all changes on current line (less common)
+
+PRACTICE:
+1. Delete this word: DELETEME
+2. Press u to undo
+3. Press Ctrl+r to redo the deletion
+4. Press u again to get it back
+
+EXERCISE: Make multiple changes then practice undo/redo
+
+  Original text here
+  1. Change this to "Modified text"
+  2. Delete this line
+  3. Add a new line
+  4. Now press u three times
+  5. Press Ctrl+r three times
+
+===============================================================================
+THE MAGICAL DOT COMMAND
+===============================================================================
+
+  . (dot) - repeat last change
+
+This is one of Vim's most powerful features!
+
+EXAMPLE 1: Delete multiple words
+1. Position on first "delete"
+2. Type dw to delete it
+3. Move to next "delete"
+4. Press . to repeat
+
+  delete this, delete that, delete another, delete more
+
+EXAMPLE 2: Add semicolons to multiple lines
+1. Go to end of first line and type A;<ESC>
+2. Go to end of other lines and press .
+
+  const a = 1
+  const b = 2
+  const c = 3
+  const d = 4
+
+EXAMPLE 3: Replace words
+1. Position on first "old" and type cwnew<ESC>
+2. Move to other "old" words and press .
+
+  old text with old words and old phrases in old places
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Add quotes around each word using .
+(Hint: position on word, type ciw"<Ctrl+r>""<ESC>, then . on others)
+
+  hello world this needs quotes around each word
+
+EXERCISE 2: Fix indentation using .
+(Go to start of line, type I    <ESC>, then . on other lines)
+
+line one
+line two
+line three
+line four
+
+EXERCISE 3: Remove trailing spaces using .
+(Go to end of line, type D, then . on other lines)
+
+  This line has trailing spaces
+  So does this one
+  And this one too
+  Clean them all
+
+===============================================================================
+UNDO TREE (ADVANCED CONCEPT)
+===============================================================================
+
+Vim maintains an undo tree, not just a linear history:
+
+  :earlier 5m   - go back 5 minutes
+  :later 5m     - go forward 5 minutes
+  :earlier 10   - go back 10 changes
+  :later 10     - go forward 10 changes
+
+TRY IT:
+1. Make several changes to this line over time
+2. Use :earlier 1m to go back
+3. Use :later 1m to go forward
+
+===============================================================================
+COMBINING WITH OTHER COMMANDS
+===============================================================================
+
+The dot command works with many operations:
+
+  dd  then . - delete multiple lines
+  >>  then . - indent multiple lines
+  cw  then . - change multiple words
+  x   then . - delete multiple characters
+
+PRACTICE: Indent all these lines
+(Type >> on first line, then j. j. j. for the rest)
+
+This needs indent
+This too
+And this
+And this one
+
+PRACTICE: Delete every other line
+(Type dd on first line, then j. j. for the rest)
+
+Delete this line
+Keep this line
+Delete this line
+Keep this line
+Delete this line
+Keep this line
+
+===============================================================================
+ADVANCED DOT COMMAND PATTERNS
+===============================================================================
+
+PATTERN 1: Add to multiple locations
+  f,a<text><ESC> then ; then .
+  (find comma, append text, find next, repeat)
+
+  item1,item2,item3,item4
+
+PATTERN 2: Change similar structures
+  ci" then type new content, then n then .
+  (change inside quotes, search next, repeat)
+
+  "old1" and "old2" and "old3" and "old4"
+
+===============================================================================
+COMMON WORKFLOWS
+===============================================================================
+
+1. Made a mistake? → u
+2. Undid too much? → Ctrl+r
+3. Need to repeat edits? → .
+4. Lost in changes? → :earlier 5m
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+CHALLENGE 1: Use . to format this list
+  item1 -> * item1
+  item2 -> * item2
+  item3 -> * item3
+  item4 -> * item4
+
+CHALLENGE 2: Fix all syntax errors with minimal commands
+  print["Hello"]  # should be print("Hello")
+  print["World"]  # should be print("World")
+  print["Test"]   # should be print("Test")
+
+CHALLENGE 3: Add line numbers using .
+  Line
+  Line
+  Line
+  Line
+  (Result: 1. Line, 2. Line, etc.)
+
+===============================================================================
+TIPS AND TRICKS
+===============================================================================
+
+1. The dot command is most powerful with text objects (coming later)
+2. Think about repeatability when making changes
+3. u and . together give you safe experimentation
+4. Undo is unlimited by default in modern Vim
+
+===============================================================================
+END OF LESSON 05
+===============================================================================
+The dot command will become your best friend. Practice it extensively!

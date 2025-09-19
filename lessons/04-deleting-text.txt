@@ -1,0 +1,153 @@
+===============================================================================
+LESSON 04: DELETING TEXT
+===============================================================================
+
+Deleting text efficiently is crucial for fast editing. This lesson covers
+all the ways to delete text in normal mode.
+
+===============================================================================
+SINGLE CHARACTER DELETION
+===============================================================================
+
+  x - delete character under cursor
+  X - delete character before cursor
+
+PRACTICE: Use x to delete the extra letters
+
+  Helllllo Worrrrld
+  Thiiiis hassss extrrra lettersss
+  Removeee theee duplicatesss
+
+PRACTICE: Use X to clean up (position cursor after the extra chars)
+
+  Hello>>> World (position after >>>)
+  Fix this!!! text (position after !!!)
+
+===============================================================================
+DELETE WITH MOTION
+===============================================================================
+
+The 'd' command combines with motions:
+
+  dw - delete word
+  db - delete word backward
+  de - delete to end of word
+  d$ or D - delete to end of line
+  d0 - delete to beginning of line
+  dd - delete entire line
+
+PRACTICE: Delete the [REMOVE] parts using the appropriate command
+
+  Keep this [REMOVE] text <- use dw on [REMOVE]
+  Delete from here>>> to the end <- use D or d$ on >>>
+  <<<Remove from start to here <- use d0 on any position
+  [REMOVE-ENTIRE-LINE] <- use dd
+
+-------------------------------------------------------------------------------
+DELETE MULTIPLE
+-------------------------------------------------------------------------------
+
+  2dd - delete 2 lines
+  3dw - delete 3 words
+  d3w - same as 3dw
+  5x  - delete 5 characters
+
+PRACTICE: Use counts with delete
+
+  Delete Delete Delete these three words <- use 3dw
+  Remove
+  these
+  three
+  lines <- position on "Remove" and use 4dd
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Clean up this messy text
+
+  The the the quick brown brown fox fox jumps over the lazy lazy dog.
+  This    has    too    many    spaces.    Fix    it.
+  RemoveThisWord Keep this sentence clean.
+
+EXERCISE 2: Fix this code by deleting unnecessary parts
+
+  function calculateSum(a, b, REMOVE_THIS) {
+      // DELETE THIS COMMENT
+      var result = a + b + 0 + 0 + 0;  // delete the + 0 + 0 + 0
+      console.log("Debug: ", result);  // delete this line
+      return result;
+  }
+
+EXERCISE 3: Delete to transform these sentences
+
+  Do not delete this sentence. DELETE FROM HERE TO THE END.
+  DELETE FROM START TO HERE <- Keep this part of the sentence.
+  Delete this entire line completely.
+
+===============================================================================
+DELETE INTO REGISTERS (ADVANCED PREVIEW)
+===============================================================================
+
+When you delete text, it's actually "cut" and stored:
+
+  dd - delete line (can paste it with p)
+  "_dd - delete line into black hole register (truly delete)
+
+Try this:
+1. Delete this line with dd
+2. Move somewhere else
+3. Press p to paste it
+
+===============================================================================
+COMMON DELETE PATTERNS
+===============================================================================
+
+Clean up code:
+  D - delete rest of line (common for removing comments)
+  dd - delete entire line (remove debug statements)
+  dw - delete word (remove parameters)
+
+Clean up text:
+  x - delete typos
+  dw - delete extra words
+  dd - delete paragraphs/lines
+
+===============================================================================
+CHALLENGE EXERCISES
+===============================================================================
+
+CHALLENGE 1: Clean this data
+
+  Name,,,,,Age,,,,,City
+  John###Smith,,,25###New###York
+  Jane@@@Doe,,,30@@@Los@@@Angeles
+
+CHALLENGE 2: Fix this function with minimal keystrokes
+
+  function function doSomething(param1, param2, param3, UNUSED) {
+      // TODO: Remove this comment
+      // And this one
+      const value = param1 + param2;;;;;;
+      console.log("DEBUG:", value);  // delete this debug line
+      return value * 2 * 1 * 1;  // simplify this
+  }
+
+CHALLENGE 3: Delete pattern
+
+  ✓ Keep  ✗ Delete  ✓ Keep  ✗ Delete  ✓ Keep
+  [GOOD] text [BAD] more [GOOD] text [BAD] end [GOOD]
+
+===============================================================================
+DELETION TIPS
+===============================================================================
+
+1. Combine with numbers for efficiency: 5dd instead of dd dd dd dd dd
+2. Use D instead of d$ (fewer keystrokes)
+3. Remember: deleted text goes to register (like cut in other editors)
+4. Use x for single chars, dw for words, dd for lines
+
+===============================================================================
+END OF LESSON 04
+===============================================================================
+Master deletion before moving on - it's half of editing!

@@ -1,0 +1,219 @@
+===============================================================================
+LESSON 06: COPY AND PASTE (YANK AND PUT)
+===============================================================================
+
+In Vim, copying is called "yanking" and pasting is called "putting".
+This lesson covers these essential operations.
+
+===============================================================================
+BASIC YANK COMMANDS
+===============================================================================
+
+  yy or Y - yank (copy) current line
+  yw      - yank word
+  y$      - yank to end of line
+  y0      - yank to beginning of line
+  yiw     - yank inner word (no spaces)
+  yi"     - yank inside quotes
+
+PRACTICE: Yank this line with yy, move down, and paste with p
+  This line should be copied
+
+(paste it here)
+
+===============================================================================
+PUT (PASTE) COMMANDS
+===============================================================================
+
+  p - put (paste) after cursor/line
+  P - put (paste) before cursor/line
+
+EXAMPLE: Understanding p vs P
+
+  Original text: ABC
+  Cursor on B, yank B (yl), result:
+    With p: ABBC
+    With P: ABBC
+
+For lines:
+  p - pastes on line below
+  P - pastes on line above
+
+PRACTICE:
+1. Yank this line with yy
+2. Try p to paste below
+3. Try P to paste above
+
+===============================================================================
+YANK WITH MOTION
+===============================================================================
+
+Just like 'd', 'y' works with motions:
+
+  y3w - yank 3 words
+  y2j - yank current and next 2 lines
+  yG  - yank from here to end of file
+  ygg - yank from here to beginning
+
+PRACTICE: Copy different parts
+
+  Copy these three words only (use y3w)
+  Copy from | here to the end of line (use y$)
+  Copy this
+  and this
+  and this (position on first line, use y2j)
+
+===============================================================================
+VISUAL MODE YANKING
+===============================================================================
+
+  v   - enter visual mode
+  V   - enter visual line mode
+  y   - yank selection
+  p   - paste over selection
+
+PRACTICE:
+1. Press v and select some text
+2. Press y to yank
+3. Move elsewhere and press p
+
+  Select any portion of this text visually and copy it
+
+===============================================================================
+SYSTEM CLIPBOARD
+===============================================================================
+
+  "*y  - yank to system clipboard
+  "*p  - paste from system clipboard
+  "+y  - yank to system clipboard (alternative)
+  "+p  - paste from system clipboard (alternative)
+
+PRACTICE:
+1. Select text and type "*y
+2. Try pasting in another application
+3. Copy from another app and use "*p here:
+
+  (paste external content here)
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Duplicate these function signatures
+
+  function original() { return 1; }
+  (duplicate above line here)
+  (and here)
+
+EXERCISE 2: Rearrange these lines (yank, delete, put)
+
+  Line 3 (should be third)
+  Line 1 (should be first)
+  Line 2 (should be second)
+
+EXERCISE 3: Copy and modify
+
+  const original = "value";
+  (copy above, paste here, change to: const modified = "new value")
+
+EXERCISE 4: Build this list by copying
+
+  1. First item
+  (copy and modify to create:)
+  2. Second item
+  3. Third item
+  4. Fourth item
+
+===============================================================================
+REGISTERS (STORAGE LOCATIONS)
+===============================================================================
+
+Vim stores yanked/deleted text in registers:
+
+  "ay  - yank into register 'a'
+  "ap  - paste from register 'a'
+  :reg - view all registers
+
+PRACTICE: Use named registers
+
+  "ayy - yank this line to register a
+  "byy - yank this line to register b
+  Now paste with "ap and "bp in different places
+
+Special registers:
+  "0 - last yank
+  "" - default register
+  "* - system clipboard
+  ". - last inserted text
+
+===============================================================================
+ADVANCED TECHNIQUES
+===============================================================================
+
+1. Replace word with yanked text:
+   - Yank word1
+   - Go to word2
+   - Type viwp (visual select inner word, paste)
+
+  word1 word2 word3
+  (replace word2 with word1)
+
+2. Swap lines:
+   - On line1: ddp (delete and put below)
+
+  Second line
+  First line
+  (swap these)
+
+3. Duplicate and comment:
+   - yy to copy line
+   - p to paste
+   - I// <ESC> to comment
+
+  const value = 10;
+  (create commented backup)
+
+===============================================================================
+COMMON PATTERNS
+===============================================================================
+
+  yyp    - duplicate current line below
+  yyP    - duplicate current line above
+  yiw    - copy word without spaces
+  yi"    - copy string contents
+  yy5p   - create 5 copies of line
+  ddp    - swap current line with next
+  xp     - transpose two characters
+
+PRACTICE ALL PATTERNS:
+
+  Duplicate this line
+  Swap with line below
+  Swap line above
+  Copy this "string content" only
+  Transpose: teh -> the
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+CHALLENGE 1: Create a numbered list by yanking and modifying
+
+  1. Item
+  (create items 2-5)
+
+CHALLENGE 2: Copy function and create variation
+
+  function getData() {
+    return fetch('/api/data');
+  }
+  (copy and modify to create postData, putData, deleteData)
+
+CHALLENGE 3: Rearrange this array
+
+  [3, 1, 4, 2, 5] -> [1, 2, 3, 4, 5]
+
+===============================================================================
+END OF LESSON 06
+===============================================================================
+Mastering yank and put is essential for efficient editing!

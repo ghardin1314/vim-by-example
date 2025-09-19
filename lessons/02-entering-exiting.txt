@@ -1,0 +1,129 @@
+===============================================================================
+LESSON 02: ENTERING AND EXITING VIM
+===============================================================================
+
+This lesson covers the essential commands for opening, saving, and closing
+files in Vim. These are critical survival skills!
+
+===============================================================================
+OPENING FILES
+===============================================================================
+
+From terminal:
+  vim filename.txt     - open a file
+  vim                  - open vim with empty buffer
+  vim file1 file2      - open multiple files
+
+From within Vim:
+  :e filename          - edit/open a file
+  :e!                  - reload current file (discard changes)
+
+===============================================================================
+SAVING FILES
+===============================================================================
+
+ESSENTIAL COMMANDS:
+  :w                   - write (save) current file
+  :w filename          - save as new filename
+  :wa                  - write all open files
+
+TRY IT:
+1. Make a small change to this line (add an X here: _)
+2. Save with :w
+3. You should see a message like "written" at the bottom
+
+===============================================================================
+QUITTING VIM
+===============================================================================
+
+THE MOST IMPORTANT COMMANDS:
+  :q                   - quit (only works if no unsaved changes)
+  :q!                  - force quit (discard changes)
+  :wq                  - write and quit
+  :x                   - write and quit (only writes if changes were made)
+  ZZ                   - write and quit (no colon needed!)
+  ZQ                   - quit without saving (like :q!)
+
+PRACTICE SEQUENCE:
+1. Make a change to this line: [ ]
+2. Try :q (it should warn about unsaved changes)
+3. Save with :w
+4. Now :q should work
+
+===============================================================================
+DEALING WITH MULTIPLE FILES
+===============================================================================
+
+  :qa                  - quit all files
+  :qa!                 - force quit all
+  :wqa                 - save and quit all
+
+===============================================================================
+COMMON SCENARIOS
+===============================================================================
+
+Scenario 1: "I made changes I want to keep"
+  → Use :wq or ZZ
+
+Scenario 2: "I messed up and want to discard everything"
+  → Use :q! or ZQ
+
+Scenario 3: "I want to save but keep editing"
+  → Use :w
+
+Scenario 4: "I opened the wrong file"
+  → Use :e correct_filename.txt
+
+Scenario 5: "I want to save as a different name"
+  → Use :w newname.txt
+
+===============================================================================
+PRACTICE EXERCISES
+===============================================================================
+
+Exercise 1: The Save Dance
+1. Add your name here: NAME: ________
+2. Save the file (:w)
+3. Add your favorite color: COLOR: ________
+4. Save again
+5. Quit with :q
+
+Exercise 2: The Oops Recovery
+1. Type some gibberish here: ________________
+2. Without saving, try to quit (:q)
+3. When warned, force quit (:q!)
+4. Reopen the file - your gibberish should be gone!
+
+Exercise 3: Save As
+1. Make a change here: [ ]
+2. Save as a new file: :w lesson02-backup.txt
+3. Make another change: [ ]
+4. Save the original: :w
+5. Check both files to see the differences
+
+===============================================================================
+EMERGENCY COMMANDS
+===============================================================================
+
+If you ever get truly stuck:
+  ESC ESC ESC          - return to normal mode
+  :q!                  - force quit without saving
+  :qa!                 - force quit all files
+
+In terminal if Vim is frozen:
+  Ctrl+Z               - suspend Vim (then 'fg' to return)
+  Ctrl+C               - might interrupt current operation
+
+===============================================================================
+TIPS
+===============================================================================
+
+- Always :w frequently when editing important files
+- Use :set autowrite to automatically save before certain commands
+- The command line shows if you have unsaved changes with [+]
+- You can check if file is modified with :set modified?
+
+===============================================================================
+END OF LESSON 02
+===============================================================================
+Master these commands before moving on - they're your safety net!

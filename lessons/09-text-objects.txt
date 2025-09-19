@@ -1,0 +1,257 @@
+===============================================================================
+LESSON 09: TEXT OBJECTS
+===============================================================================
+
+Text objects are one of Vim's most powerful features. They allow you to
+operate on semantic units of text like words, sentences, paragraphs, and
+text within delimiters.
+
+===============================================================================
+TEXT OBJECT BASICS
+===============================================================================
+
+Format: [operator][a or i][object]
+
+  i - inner (inside, excluding delimiters)
+  a - around (including delimiters)
+
+Common objects:
+  w - word            s - sentence
+  p - paragraph       t - tag (HTML/XML)
+  " - quotes          ' - single quotes
+  ( or ) - parentheses
+  [ or ] - brackets
+  { or } - braces
+  < or > - angle brackets
+
+===============================================================================
+WORD TEXT OBJECTS
+===============================================================================
+
+  iw - inner word (no surrounding spaces)
+  aw - around word (includes spaces)
+
+PRACTICE: Position cursor on 'DELETE' and try:
+
+  This DELETE word only (try diw)
+  This DELETE with spaces (try daw)
+  Change REPLACE this (try ciw, type new text)
+
+EXERCISE: Fix spacing using text objects
+
+  Fix    this    spacing    issue    here
+  (position on extra spaces, use daw)
+
+===============================================================================
+QUOTES AND BRACKETS
+===============================================================================
+
+  i" - inside double quotes
+  a" - around double quotes (including quotes)
+  i' - inside single quotes
+  i( - inside parentheses
+  i{ - inside braces
+  i[ - inside brackets
+
+PRACTICE: Delete/change inside delimiters
+
+  "Delete only this content" but keep quotes (di")
+  "Delete this with quotes" completely (da")
+  'Change this content' to something else (ci')
+  (delete everything here) but keep parens (di()
+  [remove all of this] including brackets (da[)
+  {content to change} keep braces (ci{)
+
+===============================================================================
+PARAGRAPHS AND SENTENCES
+===============================================================================
+
+  ip - inner paragraph
+  ap - around paragraph (includes blank lines)
+  is - inner sentence
+  as - around sentence
+
+PRACTICE: Try paragraph operations
+
+This is the first paragraph. It has multiple sentences. You can operate
+on the entire paragraph at once using ip or ap.
+
+This is the second paragraph. Try using dip when cursor is here.
+It will delete the paragraph content.
+
+This is the third paragraph. Using dap will delete this paragraph
+and the blank lines around it.
+
+PRACTICE: Sentence operations
+
+This is sentence one. This is sentence two. This is sentence three.
+Position cursor in sentence two. Try dis and das.
+
+===============================================================================
+HTML/XML TAGS
+===============================================================================
+
+  it - inner tag (content between tags)
+  at - around tag (including tags)
+
+PRACTICE: Operate on HTML
+
+  <div>Delete this content only</div>  (use dit)
+  <span>Delete including tags</span>   (use dat)
+  <p>Change this text</p>              (use cit)
+
+  <div>
+    <p>Nested content here</p>
+  </div>
+  (position inside and try dit, dat)
+
+===============================================================================
+COMBINING WITH OPERATORS
+===============================================================================
+
+Text objects work with all operators:
+
+  d - delete       y - yank
+  c - change       v - visual select
+  = - indent       > - shift right
+  < - shift left   ~ - toggle case
+
+EXAMPLES:
+  di" - delete inside quotes
+  yi( - yank inside parentheses
+  ci{ - change inside braces
+  vi' - visually select inside single quotes
+  =ip - indent paragraph
+
+PRACTICE: Try different combinations
+
+  "Practice deleting" - di"
+  (practice yanking) - yi(
+  {practice changing} - ci{
+  'practice selecting' - vi'
+
+===============================================================================
+ADVANCED TEXT OBJECTS
+===============================================================================
+
+MULTIPLE LEVELS:
+You can use counts with text objects:
+
+  d2i" - delete inside 2nd level quotes
+  d2i( - delete inside 2nd level parentheses
+
+PRACTICE: Nested structures
+
+  "outer "inner content" outer"
+  (position on 'inner' and try di" vs d2i")
+
+  ((inner content))
+  (position inside and try di( vs d2i()
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Refactor function arguments
+
+  function example(oldArg1, oldArg2, oldArg3) {
+      // change all arguments at once using ci(
+  }
+
+EXERCISE 2: Update string content
+
+  const message = "old message here";
+  const error = 'old error text';
+  const info = `old template string`;
+
+EXERCISE 3: Clean up HTML
+
+  <div class="old-class">
+    <p id="old-id">Old content</p>
+    <span>More old content</span>
+  </div>
+
+EXERCISE 4: Refactor nested structures
+
+  const config = {
+    database: {
+      host: "old-host",
+      port: 3306
+    }
+  };
+
+===============================================================================
+COMMON PATTERNS
+===============================================================================
+
+Quick edits:
+  ciw - change word
+  ci" - change string
+  ci( - change function arguments
+  cit - change HTML content
+  dip - delete paragraph
+  yap - copy paragraph with spacing
+
+Refactoring:
+  ci{ - change function/block body
+  da( - delete function call completely
+  yi[ - copy array contents
+  =i{ - fix indentation in block
+
+===============================================================================
+TEXT OBJECT WORKFLOW
+===============================================================================
+
+1. Position cursor anywhere in target
+2. Choose operator (d/c/y/v)
+3. Choose scope (i/a)
+4. Choose object (w/"/(/[/{/p/s/t)
+
+EXAMPLE WORKFLOW:
+  Task: Change function name
+  Code: getUserName()
+  Steps: cursor on getName → ciw → type new name
+
+  Task: Delete array contents
+  Code: [1, 2, 3, 4, 5]
+  Steps: cursor anywhere inside → di[
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+CHALLENGE 1: Extract and reorganize
+
+  processData({ input: "data", output: "result", flag: true })
+  Extract each parameter to separate lines
+
+CHALLENGE 2: Refactor strings to template literals
+
+  "Hello " + name + " welcome"
+  Change to: `Hello ${name} welcome`
+
+CHALLENGE 3: Clean up nested JSON
+
+  {"user": {"name": "John", "age": 30, "email": "old@example.com"}}
+  Update just the email value
+
+CHALLENGE 4: Simplify conditions
+
+  if ((condition1 && condition2) || (condition3 && condition4)) {
+    // simplify the condition using text objects
+  }
+
+===============================================================================
+POWER USER TIPS
+===============================================================================
+
+1. Text objects work from anywhere inside
+2. Combine with . (dot) for repetition
+3. Use with visual mode for preview
+4. Create custom text objects with plugins
+5. Most efficient way to edit structured text
+
+===============================================================================
+END OF LESSON 09
+===============================================================================
+Text objects are the key to efficient Vim editing - practice them daily!

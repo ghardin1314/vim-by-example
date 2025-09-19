@@ -1,0 +1,248 @@
+===============================================================================
+LESSON 08: SEARCH AND REPLACE
+===============================================================================
+
+Finding and replacing text is a fundamental editing task. Vim provides
+powerful search capabilities and flexible replace options.
+
+===============================================================================
+BASIC SEARCH
+===============================================================================
+
+  /pattern  - search forward for pattern
+  ?pattern  - search backward for pattern
+  n         - repeat search in same direction
+  N         - repeat search in opposite direction
+  *         - search forward for word under cursor
+  #         - search backward for word under cursor
+
+PRACTICE: Search for words in this paragraph
+
+  The quick brown fox jumps over the lazy dog. The dog was really
+  lazy. The fox was very quick and brown. Try searching for "the",
+  "fox", "dog" using forward and backward search.
+
+EXERCISE:
+1. Type /fox to search for "fox"
+2. Press n to find next occurrence
+3. Press N to go back
+4. Place cursor on "lazy" and press * to search for it
+
+===============================================================================
+SEARCH OPTIONS
+===============================================================================
+
+  /\cpattern - case insensitive search
+  /\Cpattern - case sensitive search
+  /pattern\c - case insensitive (at end)
+
+Settings:
+  :set ignorecase  - ignore case in searches
+  :set smartcase   - case sensitive if uppercase in pattern
+  :set hlsearch    - highlight all matches
+  :set incsearch   - show matches as you type
+  :noh            - clear search highlighting
+
+PRACTICE: Try different case searches
+
+  Find: APPLE apple Apple
+  Find: BANANA banana Banana
+  Try: /apple vs /Apple vs /\capple
+
+===============================================================================
+SEARCH PATTERNS (REGEX)
+===============================================================================
+
+  ^     - beginning of line
+  $     - end of line
+  .     - any character
+  \w    - word character
+  \s    - whitespace
+  \d    - digit
+  *     - 0 or more
+  \+    - 1 or more
+  \?    - 0 or 1
+
+EXAMPLES:
+  /^The     - lines starting with "The"
+  /\.$      - lines ending with period
+  /\d\+     - one or more digits
+  /\w\+@    - word followed by @
+
+PRACTICE: Find patterns in this text
+
+  123 Main Street
+  Email: user@example.com
+  The line starts with The
+  This line ends with a period.
+  Phone: 555-1234
+  Another email: admin@test.org
+
+===============================================================================
+BASIC REPLACE
+===============================================================================
+
+  :s/old/new/      - replace first on current line
+  :s/old/new/g     - replace all on current line
+  :%s/old/new/g    - replace all in file
+  :%s/old/new/gc   - replace all with confirmation
+  :5,10s/old/new/g - replace in lines 5-10
+
+PRACTICE: Replace words
+
+  old text with old words and more old content here
+  1. Try :s/old/new/ (replaces first only)
+  2. Try :s/old/new/g (replaces all on line)
+
+EXERCISE: Fix these typos
+  teh quick brown fox jumps over teh lazy dog
+  Repalce all "teh" with "the"
+
+===============================================================================
+REPLACE WITH CONFIRMATION
+===============================================================================
+
+Using the 'c' flag asks for confirmation:
+  y - yes, replace
+  n - no, skip
+  a - all remaining
+  q - quit
+  l - last (replace and quit)
+
+PRACTICE: Use :%s/var/let/gc on this code
+
+  var x = 1;
+  var y = 2;
+  var calculate = function() {
+      var result = x + y;
+      return result;
+  };
+
+===============================================================================
+VISUAL MODE REPLACE
+===============================================================================
+
+1. Select text in visual mode
+2. Type :s/old/new/g
+3. Vim automatically adds range
+
+PRACTICE:
+1. Select these lines with V
+2. Replace "item" with "element"
+
+  item one
+  item two
+  item three
+  item four
+
+===============================================================================
+ADVANCED REPLACE PATTERNS
+===============================================================================
+
+CAPTURE GROUPS:
+  :%s/\(\w\+\)@\(\w\+\)/[\1 at \2]/g
+  Changes: user@domain -> [user at domain]
+
+WORD BOUNDARIES:
+  :%s/\<the\>/THE/g
+  Only replaces whole word "the"
+
+PRACTICE: Complex replacements
+
+  Email: john@example.com -> Contact: [john at example.com]
+  Replace the word 'the' but not 'them' or 'there'
+  the theme of the story (only first and last 'the')
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Clean up spacing
+  This  has   too    many     spaces
+  Replace multiple spaces with single space
+  Hint: :%s/\s\+/ /g
+
+EXERCISE 2: Update function names
+  getUserName() should be getUsername()
+  setUserName() should be setUsername()
+  deleteUserName() should be deleteUsername()
+
+EXERCISE 3: Format phone numbers
+  5551234567 -> 555-123-4567
+  1234567890 -> 123-456-7890
+  Hint: Use capture groups
+
+EXERCISE 4: Comment SQL keywords
+  SELECT name FROM users WHERE active = true
+  Change to: -- SELECT name FROM users WHERE active = true
+
+===============================================================================
+SEARCH AND REPLACE WORKFLOW
+===============================================================================
+
+Common workflow:
+1. Search with / to find pattern
+2. Verify it matches what you want
+3. Use :%s//new/g (empty pattern uses last search)
+
+EXAMPLE:
+  /TODO         - search for TODO
+  :%s//DONE/g   - replace all TODO with DONE
+
+===============================================================================
+USEFUL PATTERNS
+===============================================================================
+
+Remove trailing whitespace:
+  :%s/\s\+$//g
+
+Convert tabs to spaces:
+  :%s/\t/    /g
+
+Remove blank lines:
+  :g/^$/d
+
+Add semicolons to line ends:
+  :%s/$/;/g
+
+Wrap words in quotes:
+  :%s/\(\w\+\)/"\1"/g
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+CHALLENGE 1: Convert to uppercase
+  convert these constants to uppercase:
+  const max_value = 100;
+  const min_value = 0;
+  const default_value = 50;
+
+CHALLENGE 2: Extract and reformat
+  2024-01-15 -> January 15, 2024
+  2024-02-20 -> February 20, 2024
+  2024-03-25 -> March 25, 2024
+
+CHALLENGE 3: Clean up CSV
+  "John",,"Smith",,,"john@email.com"
+  Remove empty fields (,,)
+
+CHALLENGE 4: Refactor variables
+  var myVariable = 1;
+  var myOtherVariable = 2;
+  Change var to const and camelCase to snake_case
+
+===============================================================================
+TIPS AND TRICKS
+===============================================================================
+
+1. Use \v for "very magic" mode (more standard regex)
+2. Use & in replacement to insert matched text
+3. Use :g/pattern/s/old/new/g for conditional replace
+4. Press / then Ctrl+r then / to insert last search pattern
+5. Use :%s///gn to count matches without replacing
+
+===============================================================================
+END OF LESSON 08
+===============================================================================
+Search and replace is one of Vim's most powerful features - master it!

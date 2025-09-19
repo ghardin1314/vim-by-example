@@ -1,0 +1,140 @@
+===============================================================================
+LESSON 03: INSERT MODE BASICS
+===============================================================================
+
+Time to actually edit text! This lesson covers different ways to enter
+insert mode and when to use each method.
+
+===============================================================================
+ENTERING INSERT MODE
+===============================================================================
+
+BASIC COMMANDS:
+  i - insert before cursor
+  a - append after cursor
+
+PRACTICE: Place cursor on the X and try both commands
+
+  X <- try 'i' here (inserts before X)
+  X <- try 'a' here (inserts after X)
+
+-------------------------------------------------------------------------------
+LINE-BASED INSERT COMMANDS
+-------------------------------------------------------------------------------
+
+  I - insert at beginning of line
+  A - append at end of line
+
+PRACTICE: Fix these sentences using I and A
+
+  need "I" at the start ->sentence is missing something
+  This sentence needs a period <- use A to add "."
+  use I here ->    This line has wrong indentation
+  Add exclamation at end <- use A here
+
+-------------------------------------------------------------------------------
+OPENING NEW LINES
+-------------------------------------------------------------------------------
+
+  o - open new line below
+  O - open new line above
+
+PRACTICE: Add the missing lines using o and O
+
+Line 1
+(use 'o' on Line 1 to add Line 2 here)
+Line 3
+
+Line A
+(use 'O' on Line C to add Line B here)
+Line C
+
+-------------------------------------------------------------------------------
+EXITING INSERT MODE
+-------------------------------------------------------------------------------
+
+  ESC   - return to normal mode
+  Ctrl+[ - alternative to ESC
+
+REMEMBER: When in doubt, hit ESC to return to normal mode!
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Fix the typos using different insert commands
+(Try to use the most efficient command for each fix)
+
+1. Th sentenc need a 'e' at the end of thes word
+2. I eed an 'n' at the beginning
+3. This sentence needs punctuation
+4. pelling mistake here (needs 'S' at start)
+
+EXERCISE 2: Complete the function using appropriate insert commands
+
+function greet {
+    (use 'o' to add: console.log("Hello");)
+    (use 'O' to add: // This function greets the user)
+    (use 'A' to add the closing brace on next line)
+
+EXERCISE 3: Write a haiku using o and O commands
+(5 syllables)
+(7 syllables)  <- use 'O' and 'o' to add lines above and below
+(5 syllables)
+
+===============================================================================
+INSERT MODE TIPS
+===============================================================================
+
+COMMON PATTERNS:
+
+  A; <- append semicolon at end of line
+  I// <- insert comment at beginning
+  o<ESC> <- open line but stay in normal mode
+
+EFFICIENT EDITING:
+
+Instead of: move to end, press i, type
+Better: press A and type
+
+Instead of: move to start, press i, type
+Better: press I and type
+
+Instead of: press i, enter, type
+Better: press o and type
+
+===============================================================================
+PRACTICE TEXT - Fix this code
+===============================================================================
+
+Fix this JavaScript code using the commands you learned:
+
+fnction addNumbers(a, b)  // <- fix 'fnction', add { at end
+  <- add: // This adds two numbers (use O)
+  console.log(a + b) <- add semicolon with A
+  <- add: return a + b; (use o)
+  <- add closing } (use o)
+
+===============================================================================
+ADVANCED EXERCISE - Write a poem
+===============================================================================
+
+Use all the insert commands to write a 4-line poem below:
+(Practice using i, a, I, A, o, O)
+
+[Start your poem here]
+
+===============================================================================
+MUSCLE MEMORY DRILLS
+===============================================================================
+
+Repeat each sequence 5 times:
+
+1. Position on middle of line -> I -> type "START" -> ESC -> A -> type "END"
+2. Position on line -> o -> type new line -> ESC -> O -> type line above
+3. Position on word -> i -> type before -> ESC -> a -> type after
+
+===============================================================================
+END OF LESSON 03
+===============================================================================
+Practice these commands until entering and exiting insert mode feels natural!

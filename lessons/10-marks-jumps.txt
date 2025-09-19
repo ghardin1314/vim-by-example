@@ -1,0 +1,278 @@
+===============================================================================
+LESSON 10: MARKS AND JUMPS
+===============================================================================
+
+Marks let you bookmark locations in files, while jumps let you navigate
+through your editing history. Together, they enable lightning-fast navigation.
+
+===============================================================================
+SETTING MARKS
+===============================================================================
+
+  ma      - set mark 'a' at current position
+  mA      - set global mark 'A' (works across files)
+  m{a-z}  - local marks (within file)
+  m{A-Z}  - global marks (across files)
+  :marks  - list all marks
+  :delmarks a - delete mark 'a'
+  :delmarks! - delete all marks
+
+PRACTICE: Set marks at important locations
+
+  ma -> Set mark 'a' here
+  Move somewhere else...
+  mb -> Set mark 'b' here
+  Move again...
+  mc -> Set mark 'c' here
+
+===============================================================================
+JUMPING TO MARKS
+===============================================================================
+
+  'a      - jump to line of mark 'a'
+  `a      - jump to exact position of mark 'a'
+  ''      - jump to line of last jump
+  ``      - jump to exact position of last jump
+  '. - jump to last change
+  '^ - jump to last insert
+
+PRACTICE:
+1. Set mark 'a' at the word: MARKA
+2. Set mark 'b' at the word: MARKB
+3. Set mark 'c' at the word: MARKC
+4. Jump between them with 'a, 'b, 'c
+
+===============================================================================
+SPECIAL MARKS
+===============================================================================
+
+Vim automatically sets these:
+
+  '. - last change location
+  '" - last position when file was closed
+  '[ - start of last change/yank
+  '] - end of last change/yank
+  '< - start of last visual selection
+  '> - end of last visual selection
+
+PRACTICE:
+1. Make a change somewhere
+2. Move away
+3. Press '. to return to change location
+
+===============================================================================
+JUMP LIST
+===============================================================================
+
+Vim keeps track of your jumps:
+
+  Ctrl-o  - jump back (older)
+  Ctrl-i  - jump forward (newer)
+  :jumps  - show jump list
+  g;      - go to previous change
+  g,      - go to next change
+
+PRACTICE: Create a jump history
+
+  1. Jump to line 20 with :20
+  2. Jump to line 40 with :40
+  3. Jump to line 60 with :60
+  4. Press Ctrl-o repeatedly to go back
+  5. Press Ctrl-i to go forward
+
+===============================================================================
+CHANGE LIST
+===============================================================================
+
+Navigate through locations where you made changes:
+
+  g;  - go to previous change location
+  g,  - go to newer change location
+  :changes - show change list
+
+PRACTICE:
+1. Make a change HERE1
+2. Make another change HERE2
+3. Make another change HERE3
+4. Use g; to cycle through change locations
+
+===============================================================================
+PRACTICAL MARK USAGE
+===============================================================================
+
+EXAMPLE 1: Refactoring with marks
+
+  function oldFunction() {  // ma - mark start
+    // code to refactor
+    console.log("refactor");
+    return true;
+  }  // mb - mark end
+
+  // New location for refactored code
+  // Use 'a and 'b to jump between old and new
+
+EXAMPLE 2: Comparing code sections
+
+  // Version 1 - mark 'a'
+  const calculate = (a, b) => a + b;
+
+  // Lots of code in between...
+
+  // Version 2 - mark 'b'
+  const calculate = (a, b) => {
+    const result = a + b;
+    return result;
+  };
+
+===============================================================================
+GLOBAL MARKS (ACROSS FILES)
+===============================================================================
+
+Global marks (A-Z) persist across files:
+
+  mH  - mark 'Header file'
+  mM  - mark 'Main file'
+  mT  - mark 'Test file'
+
+Then from any file:
+  'H  - jump to header file
+  'M  - jump to main file
+  'T  - jump to test file
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Navigate a long function
+
+  function longFunction() {
+    // Section 1: Initialization (mark 'i')
+    const data = [];
+    const config = {};
+
+    // Section 2: Processing (mark 'p')
+    for (let i = 0; i < 100; i++) {
+      data.push(i);
+    }
+
+    // Section 3: Validation (mark 'v')
+    if (data.length === 0) {
+      return false;
+    }
+
+    // Section 4: Return (mark 'r')
+    return {
+      data,
+      config
+    };
+  }
+
+  // Practice jumping between sections
+
+EXERCISE 2: Mark important locations in this document
+
+  TODO: Fix this bug (mark 't')
+
+  IMPORTANT: Security issue here (mark 's')
+
+  PERFORMANCE: Optimize this (mark 'p')
+
+  // Jump between these locations quickly
+
+===============================================================================
+COMBINING MARKS WITH OPERATIONS
+===============================================================================
+
+  d'a     - delete from cursor to mark 'a' line
+  d`a     - delete from cursor to mark 'a' position
+  y'a     - yank from cursor to mark 'a'
+  v'a     - visual select to mark 'a'
+  ='a     - indent to mark 'a'
+
+PRACTICE: Set mark 'x' below, then delete from here to mark
+
+  Start deletion here
+  Line 2
+  Line 3
+  Set mark 'x' here
+  Line 5
+
+===============================================================================
+ADVANCED TECHNIQUES
+===============================================================================
+
+1. QUICK BOOKMARK WORKFLOW:
+   mm - set mark 'm'
+   'm - return to mark
+   (Use 'm' as your temporary mark)
+
+2. MARK BEFORE BIG JUMP:
+   Before searching or going to different file:
+   mz - set safety mark
+   After exploration:
+   'z - return home
+
+3. VISUAL SELECTION WITH MARKS:
+   ma - mark start
+   Navigate to end
+   v'a - select from mark to here
+
+===============================================================================
+JUMP COMMANDS REFERENCE
+===============================================================================
+
+Line jumps (add to jump list):
+  G     - go to last line
+  gg    - go to first line
+  50G   - go to line 50
+  /search - search
+  %     - matching bracket
+
+Not jumps (local movements):
+  h,j,k,l - character movement
+  w,b,e   - word movement
+  f,t     - find character
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+CHALLENGE 1: Multi-location editing
+  Set marks at each TODO, fix them, jumping between marks
+
+  TODO 1: Add error handling
+  // Code here
+
+  TODO 2: Add logging
+  // Code here
+
+  TODO 3: Add validation
+  // Code here
+
+CHALLENGE 2: Refactor with marks
+  Mark old implementation and new location,
+  move code between them
+
+CHALLENGE 3: Create a "navigation map"
+  Set up marks a-f for quick navigation:
+  a - start of file
+  b - imports section
+  c - main function
+  d - helper functions
+  e - tests
+  f - end of file
+
+===============================================================================
+TIPS
+===============================================================================
+
+1. Use lowercase marks for temporary bookmarks
+2. Use uppercase marks for cross-file navigation
+3. Combine marks with operators for range operations
+4. Use '' to toggle between two locations
+5. Clear old marks with :delmarks!
+
+===============================================================================
+END OF LESSON 10
+===============================================================================
+Marks and jumps eliminate scrolling - navigate instantly!

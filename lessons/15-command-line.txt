@@ -1,0 +1,348 @@
+===============================================================================
+LESSON 15: COMMAND-LINE MODE
+===============================================================================
+
+Command-line mode (triggered by :) gives you access to powerful Ex commands,
+external programs, and Vim's extensive configuration options.
+
+===============================================================================
+BASIC COMMAND-LINE
+===============================================================================
+
+  :   - enter command-line mode
+  ESC - exit command-line mode
+  Enter - execute command
+
+Navigation in command-line:
+  Ctrl-b - beginning of line
+  Ctrl-e - end of line
+  Ctrl-w - delete word
+  Ctrl-u - delete to start
+  ↑↓    - command history
+
+PRACTICE: Try these commands
+  :echo "Hello Vim"
+  :version
+  :pwd
+  :cd ..
+  :cd -
+
+===============================================================================
+RANGES
+===============================================================================
+
+Commands can operate on ranges:
+
+  :10   - go to line 10
+  :10,20 - lines 10 to 20
+  :.    - current line
+  :$    - last line
+  :%    - entire file
+  :'<,'> - visual selection
+  :.,+5 - current line plus 5
+  :-3,. - 3 lines up to current
+
+PRACTICE: Try ranges with delete
+
+  Line 1
+  Line 2
+  Line 3
+  Line 4
+  Line 5
+
+  :2,4d - deletes lines 2-4
+  :.,$d - delete from here to end
+
+===============================================================================
+COMMON EX COMMANDS
+===============================================================================
+
+  :w              - write (save)
+  :q              - quit
+  :e file         - edit file
+  :r file         - read file into buffer
+  :! command      - run shell command
+  :make           - run make
+  :grep pattern   - search files
+
+File operations:
+  :w newname      - save as
+  :sav newname    - save as and switch
+  :f newname      - rename buffer
+
+PRACTICE:
+  :w practice.txt - save as
+  :e practice.txt - open it
+  :!ls           - list files
+
+===============================================================================
+SEARCH AND REPLACE (ADVANCED)
+===============================================================================
+
+  :[range]s/pattern/replace/[flags]
+
+Flags:
+  g - global (all occurrences)
+  c - confirm each
+  i - ignore case
+  I - don't ignore case
+  n - count matches only
+
+PRACTICE: Advanced replacements
+
+  :%s/\<word\>/WORD/g  - whole words only
+  :s/\(.*\)/[\1]/      - wrap line in brackets
+  :%s//replace/g       - use last search
+
+  Test line with word and words
+  Another word here
+
+===============================================================================
+GLOBAL COMMANDS
+===============================================================================
+
+  :g/pattern/command - execute command on matching lines
+  :v/pattern/command - execute on NON-matching lines
+
+Examples:
+  :g/TODO/d         - delete lines with TODO
+  :v/TODO/d         - delete lines WITHOUT TODO
+  :g/^$/d           - delete empty lines
+  :g/pattern/normal @a - run macro on matches
+
+PRACTICE: Selective operations
+
+  TODO: Line 1
+  Regular line
+  TODO: Line 2
+  Another line
+  TODO: Line 3
+
+  :g/TODO/s/Line/Task/ - change on TODO lines only
+
+===============================================================================
+SHELL COMMANDS
+===============================================================================
+
+  :!command        - run shell command
+  :r !command      - insert command output
+  :%!command       - filter buffer through command
+  :'<,'>!command   - filter selection
+
+PRACTICE:
+  :!date           - show date
+  :r !date         - insert date here:
+
+  :r !ls           - insert file listing:
+
+  :%!sort          - sort entire file
+
+===============================================================================
+SETTINGS AND OPTIONS
+===============================================================================
+
+  :set option      - turn on
+  :set nooption    - turn off
+  :set option?     - show value
+  :set option=val  - set value
+  :set all         - show all options
+
+Common settings:
+  :set number      - line numbers
+  :set hlsearch    - highlight search
+  :set ignorecase  - case insensitive
+  :set expandtab   - spaces not tabs
+  :set tabstop=4   - tab width
+
+PRACTICE:
+  :set number
+  :set nonumber
+  :set number?
+
+===============================================================================
+COMMAND-LINE WINDOW
+===============================================================================
+
+  q:   - open command history window
+  q/   - open search history window
+  Ctrl-f - from command-line to window
+
+In the window:
+  - Edit commands like normal text
+  - Press Enter to execute
+  - :q to close
+
+PRACTICE:
+1. Type q:
+2. See your command history
+3. Edit a command
+4. Enter to run it
+
+===============================================================================
+VARIABLES AND EXPRESSIONS
+===============================================================================
+
+  :let var = value      - set variable
+  :echo var            - print variable
+  :echo &option        - print option value
+  :echo @register      - print register
+
+Examples:
+  :let @a = "content"  - set register
+  :let &number = 1     - set option
+  :echo expand("%")    - current filename
+
+PRACTICE:
+  :let test = "Hello"
+  :echo test
+  :echo &tabstop
+  :echo @%
+
+===============================================================================
+AUTOCOMMANDS
+===============================================================================
+
+  :autocmd Event pattern command
+
+Examples:
+  :au BufWrite * echo "Saved!"
+  :au BufRead *.js set ft=javascript
+
+PRACTICE: Temporary autocommand
+  :au CursorHold * echo 'Stopped moving!'
+  Wait 4 seconds without moving
+
+===============================================================================
+USEFUL COMMAND COMBINATIONS
+===============================================================================
+
+Clean trailing whitespace:
+  :%s/\s\+$//
+
+Convert tabs to spaces:
+  :%s/\t/    /g
+
+Delete duplicate lines:
+  :sort u
+
+Add line numbers:
+  :%s/^/\=line('.').'. '/
+
+Format JSON:
+  :%!python -m json.tool
+
+===============================================================================
+COMMAND ALIASES (CUSTOM COMMANDS)
+===============================================================================
+
+  :command Name command
+
+Examples:
+  :command W w
+  :command Q q
+  :command WQ wq
+
+PRACTICE:
+  :command Test echo "It works!"
+  :Test
+
+===============================================================================
+ADVANCED TECHNIQUES
+===============================================================================
+
+TECHNIQUE 1: Chained commands
+  :w | !python %
+  Save and run Python
+
+TECHNIQUE 2: Conditional execution
+  :if &modified | w | endif
+  Save if modified
+
+TECHNIQUE 3: Loop through buffers
+  :bufdo %s/old/new/g
+  Replace in all buffers
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Batch processing
+  Process these lines:
+  item1
+  item2
+  item3
+
+  Use: :g/^/s/^/- /
+  Result: markdown list
+
+EXERCISE 2: External filtering
+  3 1 4 1 5 9 2 6
+  Select and :%!sort -n
+
+EXERCISE 3: Complex replacement
+  name:john age:25
+  name:jane age:30
+
+  Create: {"name":"john","age":25}
+
+===============================================================================
+USEFUL COMMANDS REFERENCE
+===============================================================================
+
+Navigation:
+  :n         - next file
+  :prev      - previous file
+  :first     - first file
+  :last      - last file
+
+Window/Tab:
+  :split     - horizontal split
+  :vsplit    - vertical split
+  :tabnew    - new tab
+  :tabclose  - close tab
+
+Quickfix:
+  :cn        - next error
+  :cp        - previous error
+  :copen     - open quickfix
+
+Help:
+  :h topic   - help on topic
+  :helpgrep  - search help
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+CHALLENGE 1: Automate formatting
+Create a command that:
+- Removes trailing spaces
+- Converts tabs to spaces
+- Adds final newline
+
+CHALLENGE 2: Generate HTML
+Transform list to HTML:
+  Apple
+  Banana
+  Orange
+
+To: <li>Apple</li> etc.
+
+CHALLENGE 3: Extract and process
+Extract all TODOs to new file:
+  :g/TODO/w >> todos.txt
+
+===============================================================================
+TIPS
+===============================================================================
+
+1. Use Tab for completion
+2. Use wildmenu for better completion
+3. q: for command history editing
+4. @: to repeat last command
+5. Use | to chain commands
+
+===============================================================================
+END OF LESSON 15
+===============================================================================
+Command-line mode unleashes Vim's full power!

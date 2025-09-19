@@ -1,0 +1,118 @@
+===============================================================================
+LESSON 01: BASIC MOVEMENT
+===============================================================================
+
+Welcome to your first Vim lesson! This file is designed for you to practice
+basic cursor movement. Use the commands below to navigate through this text.
+
+COMMANDS TO PRACTICE:
+  h - move left       j - move down
+  l - move right      k - move up
+
+TRY IT: Use hjkl to move your cursor to the X below:
+
+    Start here --> . . . . . . . . . . X
+
+-------------------------------------------------------------------------------
+EXERCISE 1: Navigate the maze using only hjkl
+-------------------------------------------------------------------------------
+
+Start at S and reach E (don't cross the # walls):
+
+    ####################
+    #S                 #
+    #  ###########     #
+    #           #      #
+    #     #     #      #
+    #     #            #
+    #     ##########   #
+    #               E  #
+    ####################
+
+-------------------------------------------------------------------------------
+WORD MOVEMENT
+-------------------------------------------------------------------------------
+
+COMMANDS TO PRACTICE:
+  w - jump to start of next word
+  e - jump to end of current/next word
+  b - jump backward to start of word
+
+TRY IT: Navigate through this sentence word by word.
+The quick brown fox jumps over the lazy dog.
+
+PRACTICE: Use w, e, b to fix the spacing in this line:
+The    quick     brown    fox     jumps    over    the    lazy    dog.
+
+-------------------------------------------------------------------------------
+LINE NAVIGATION
+-------------------------------------------------------------------------------
+
+COMMANDS TO PRACTICE:
+  0 - jump to start of line (column 0)
+  ^ - jump to first non-blank character
+  $ - jump to end of line
+
+TRY IT: Use these commands on the lines below:
+    This line starts with spaces
+This line starts at column 0
+                            This line ends far to the right ---------->X
+
+-------------------------------------------------------------------------------
+FILE NAVIGATION
+-------------------------------------------------------------------------------
+
+COMMANDS TO PRACTICE:
+  gg - go to first line of file
+  G  - go to last line of file
+  5G - go to line 5 (any number works)
+
+TRY IT:
+1. Press G to jump to the last line
+2. Press gg to return to the top
+3. Press 25G to jump to line 25
+
+-------------------------------------------------------------------------------
+BONUS MOVEMENTS
+-------------------------------------------------------------------------------
+
+  5j - move down 5 lines (works with any number)
+  3w - move forward 3 words
+  2b - move back 2 words
+
+===============================================================================
+PRACTICE ZONE
+===============================================================================
+
+Use this area to practice your movements. Try to navigate without using
+arrow keys - only use hjkl and the other commands you learned.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.
+
+    Column practice:
+    [START]     move to the right      then down       reach [END]
+
+Programming practice - navigate this code:
+    function helloWorld() {
+        console.log("Hello, World!");
+        return true;
+    }
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+1. Starting from the top of this file, reach line 50 in under 5 keystrokes
+2. Navigate to the word "CHALLENGE" using word movements
+3. Jump between the start and end of different lines
+4. Count how many times you can move from top to bottom of file in 10 seconds
+
+Remember: The goal is to build muscle memory. Practice until these movements
+feel natural!
+
+===============================================================================
+END OF LESSON 01
+===============================================================================
+When you're comfortable with these movements, proceed to lesson 02!

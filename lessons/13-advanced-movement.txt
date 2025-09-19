@@ -1,0 +1,327 @@
+===============================================================================
+LESSON 13: ADVANCED MOVEMENT
+===============================================================================
+
+Beyond basic hjkl movement, Vim offers sophisticated navigation commands
+that let you jump precisely where you need with minimal keystrokes.
+
+===============================================================================
+CHARACTER FINDING
+===============================================================================
+
+  f{char} - find char forward
+  F{char} - find char backward
+  t{char} - till char forward (before)
+  T{char} - till char backward (after)
+  ;       - repeat last f/F/t/T forward
+  ,       - repeat last f/F/t/T backward
+
+PRACTICE: Navigate using character finding
+
+  Find the commas, in this, sentence, using, f and F
+  Jump to (parentheses) and [brackets] and {braces}
+  Navigate t)o the l(e)tters b(e)fore par(e)ntheses
+
+EXERCISE: Fix spacing efficiently
+  function(a,b,c,d) -> function(a, b, c, d)
+  Use f, and a to add spaces
+
+===============================================================================
+WORD MOVEMENT VARIATIONS
+===============================================================================
+
+  w/W - forward word/WORD
+  b/B - backward word/WORD
+  e/E - end of word/WORD
+  ge/gE - end of previous word/WORD
+
+Difference:
+  word - letters, digits, underscore
+  WORD - any non-whitespace
+
+PRACTICE: See the difference
+
+  hello-world user@example.com var_name $100.00
+  Try w vs W, b vs B on the above line
+
+===============================================================================
+PARAGRAPH AND SENTENCE MOVEMENT
+===============================================================================
+
+  { - previous paragraph
+  } - next paragraph
+  ( - previous sentence
+  ) - next sentence
+
+PRACTICE: Navigate this text
+
+This is the first sentence. This is the second sentence.
+This is the third sentence.
+
+This is a new paragraph. It has multiple sentences.
+You can jump between them. Try it now.
+
+This is the final paragraph. Use { and } to move
+between paragraphs quickly.
+
+===============================================================================
+MATCHING BRACKETS
+===============================================================================
+
+  % - jump to matching bracket/paren/brace
+
+Works with:
+  () [] {} <> /* */ #ifdef/#endif
+
+PRACTICE: Jump between matching pairs
+
+  if (condition) {
+    array[index] = value;
+    func(param1, (param2 + param3));
+  }
+
+  <div>
+    <span>HTML tags too</span>
+  </div>
+
+  #ifdef DEBUG
+    printf("Debug mode");
+  #endif
+
+===============================================================================
+SCREEN MOVEMENT
+===============================================================================
+
+  H - Home (top of screen)
+  M - Middle of screen
+  L - Last line of screen
+
+  zt - current line to top
+  zz - current line to center
+  zb - current line to bottom
+
+  Ctrl-f - forward full screen
+  Ctrl-b - backward full screen
+  Ctrl-d - down half screen
+  Ctrl-u - up half screen
+  Ctrl-e - scroll down one line
+  Ctrl-y - scroll up one line
+
+PRACTICE:
+1. Position cursor here and press zz
+2. Press H, M, L to jump around screen
+3. Try zt and zb to reposition
+
+===============================================================================
+SEARCH-BASED MOVEMENT
+===============================================================================
+
+  * - search forward for word under cursor
+  # - search backward for word under cursor
+  g* - partial word search forward
+  g# - partial word search backward
+  gd - go to definition (first occurrence in file)
+  gD - go to global definition
+
+PRACTICE: Use * and # on these words
+
+  variable variable function variable
+  test testing tested tester
+
+Place cursor on 'variable' and press *
+Place cursor on 'test' and try * vs g*
+
+===============================================================================
+LINE MOVEMENT
+===============================================================================
+
+  g0 - start of screen line (wrapped)
+  g$ - end of screen line (wrapped)
+  gm - middle of screen line
+  g^ - first non-blank of screen line
+  | - go to column (e.g., 20|)
+
+PRACTICE: With this long line that wraps
+
+This is a very long line that will probably wrap on your screen depending on your terminal width. Try g0, g$, gm when it's wrapped.
+
+  20| - jump to column 20
+  40| - jump to column 40
+
+===============================================================================
+CODE MOVEMENT
+===============================================================================
+
+  [[ - previous function/class
+  ]] - next function/class
+  [{ - previous unmatched {
+  ]} - next unmatched }
+  [m - previous method start
+  ]m - next method start
+
+PRACTICE: Navigate this code
+
+  function first() {
+    console.log("First");
+  }
+
+  function second() {
+    if (true) {
+      console.log("Second");
+    }
+  }
+
+  class MyClass {
+    method1() {
+      return 1;
+    }
+
+    method2() {
+      return 2;
+    }
+  }
+
+===============================================================================
+JUMP TO SPECIFIC LOCATIONS
+===============================================================================
+
+  50G or :50 - go to line 50
+  50% - go to 50% through file
+  go - go to byte position
+  gf - go to file under cursor
+  Ctrl-] - jump to tag/definition
+
+PRACTICE:
+  :25 - jump to line 25
+  50% - jump to middle of file
+  75% - jump to 3/4 through file
+
+===============================================================================
+ADVANCED COMBINATIONS
+===============================================================================
+
+Combine movements for precision:
+
+  3f, - find 3rd comma
+  d2} - delete 2 paragraphs
+  v3) - select 3 sentences
+  5fx - find 5th 'x'
+  2[[ - go back 2 functions
+
+PRACTICE: Complex navigation
+
+  one, two, three, four, five, six
+  Use 3f, to reach "four"
+
+  Paragraph 1
+
+  Paragraph 2
+
+  Paragraph 3
+
+  Use 2} from paragraph 1
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Refactor function arguments
+Navigate efficiently to add types:
+
+  function process(name, age, email) {
+    // Change to: process(name: string, age: number, email: string)
+  }
+
+EXERCISE 2: Navigate and fix
+Jump to each TODO efficiently:
+
+  function app() {
+    const data = [];  // TODO: Initialize with values
+
+    if (data.length > 0) {
+      process(data);  // TODO: Add error handling
+    }
+
+    return result;  // TODO: Validate result
+  }
+
+EXERCISE 3: Extract values
+Use precise movement to copy values:
+
+  const config = {
+    host: "localhost",  // extract this
+    port: 3000,        // and this
+    secure: true       // and this
+  };
+
+===============================================================================
+MOVEMENT EFFICIENCY TIPS
+===============================================================================
+
+1. Use larger movements first, refine with smaller
+   Example: 5j then fw instead of jjjjjwww
+
+2. Combine with operators for power
+   Example: df) - delete till closing paren
+
+3. Use search for distant jumps
+   Example: /TODO instead of multiple paragraph jumps
+
+4. Remember repeat commands
+   Example: ; repeats last f/t movement
+
+5. Visual first for safety
+   Example: v3} to see what you'll affect
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+CHALLENGE 1: Navigate without hjkl
+Edit this text using only advanced movements:
+
+  Change (this) and [this] and {this} to "that"
+  Remove the last word of each line here
+  Jump between matching XML tags <div></div>
+
+CHALLENGE 2: Efficient refactor
+Use minimal keystrokes:
+
+  user_name -> userName
+  user_age -> userAge
+  user_email -> userEmail
+  is_active -> isActive
+
+CHALLENGE 3: Code navigation
+Jump to each comment and fix:
+
+  function complex() {
+    // FIX: Add validation
+    const input = getData();
+
+    // FIX: Handle null case
+    const processed = transform(input);
+
+    // FIX: Add logging
+    return processed;
+  }
+
+===============================================================================
+MOVEMENT CHEAT SHEET
+===============================================================================
+
+Character: f F t T ; ,
+Word: w W b B e E ge gE
+Line: 0 ^ $ g0 g$ gm
+Paragraph: { }
+Sentence: ( )
+Screen: H M L
+Scrolling: zt zz zb Ctrl-f/b/d/u/e/y
+Search: * # n N gd gD
+Code: [[ ]] [{ ]} [m ]m
+Special: % gf Ctrl-]
+
+===============================================================================
+END OF LESSON 13
+===============================================================================
+Efficient movement is the foundation of Vim mastery!

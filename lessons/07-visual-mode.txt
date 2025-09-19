@@ -1,0 +1,247 @@
+===============================================================================
+LESSON 07: VISUAL MODE
+===============================================================================
+
+Visual mode lets you select text visually before operating on it.
+This makes some operations more intuitive and powerful.
+
+===============================================================================
+TYPES OF VISUAL MODE
+===============================================================================
+
+  v       - character visual mode (select by character)
+  V       - line visual mode (select full lines)
+  Ctrl+v  - block visual mode (select columns/rectangles)
+  gv      - reselect last visual selection
+
+PRACTICE: Try each mode on this text
+
+  Character mode (v): Select just part of this line
+  Line mode (V): This entire line will be selected
+  Block mode (Ctrl+v): Column 1 | Column 2 | Column 3
+                       Data A    | Data B    | Data C
+                       Value 1   | Value 2   | Value 3
+
+===============================================================================
+OPERATIONS IN VISUAL MODE
+===============================================================================
+
+Once you've selected text:
+
+  d     - delete selection
+  y     - yank (copy) selection
+  c     - change selection (delete and enter insert)
+  >     - indent right
+  <     - indent left
+  ~     - toggle case
+  u     - lowercase
+  U     - uppercase
+  =     - auto-indent
+
+PRACTICE: Select the text below with v, then apply operations
+
+  DELETE THIS TEXT
+  make this UPPERCASE
+  MAKE THIS LOWERCASE
+  Toggle Case Of This Text
+      Remove indentation
+Add indentation here
+
+===============================================================================
+CHARACTER VISUAL MODE (v)
+===============================================================================
+
+PRACTICE EXERCISES:
+
+1. Select and delete the [BRACKETS] but keep the text:
+   [REMOVE]Keep this text[REMOVE]
+
+2. Select and uppercase only the important word:
+   This is the important word here
+
+3. Copy just the URL from this line:
+   Visit https://www.example.com for more info
+
+===============================================================================
+LINE VISUAL MODE (V)
+===============================================================================
+
+PRACTICE EXERCISES:
+
+1. Select these three lines with V and delete:
+   DELETE LINE 1
+   DELETE LINE 2
+   DELETE LINE 3
+
+2. Select and indent this block:
+if (true) {
+console.log("indent me");
+console.log("me too");
+}
+
+3. Select and yank this entire function:
+   function example() {
+       return "copy all of this";
+   }
+
+===============================================================================
+BLOCK VISUAL MODE (Ctrl+v)
+===============================================================================
+
+This is incredibly powerful for column operations!
+
+PRACTICE 1: Add semicolons to all lines
+1. Position at end of first line
+2. Ctrl+v to enter block mode
+3. j j to extend selection down
+4. A;<ESC> to append semicolons
+
+  const a = 1
+  const b = 2
+  const c = 3
+
+PRACTICE 2: Delete the line numbers
+1. Ctrl+v at start
+2. Select the number column
+3. Press d
+
+  01. First line
+  02. Second line
+  03. Third line
+
+PRACTICE 3: Insert text on multiple lines
+1. Ctrl+v at start
+2. Select down multiple lines
+3. I// <ESC> to comment all
+
+  function1();
+  function2();
+  function3();
+
+===============================================================================
+VISUAL MODE WITH MOTIONS
+===============================================================================
+
+You can use motions after entering visual mode:
+
+  vw   - select word
+  v$   - select to end of line
+  v0   - select to beginning
+  viw  - select inner word
+  vi"  - select inside quotes
+  va(  - select around parentheses
+  vG   - select to end of file
+
+PRACTICE: Use visual + motion
+
+  Select just this word here
+  Select to the end starting here ->
+  Select "inside these quotes" only
+  Select (including the parentheses)
+
+===============================================================================
+ADVANCED VISUAL TECHNIQUES
+===============================================================================
+
+1. INCREMENT NUMBERS IN BLOCK
+   - Select column with Ctrl+v
+   - Press g Ctrl+a to increment
+
+   item_1
+   item_1
+   item_1
+   (result: item_1, item_2, item_3)
+
+2. VISUAL BLOCK + REPLACE
+   - Select block
+   - Press c to change
+   - Type new text
+   - ESC applies to all lines
+
+   foo_bar
+   foo_bar
+   foo_bar
+   (change foo to baz in all)
+
+3. VISUAL RE-SELECT
+   - Make a visual selection
+   - Do operation
+   - Press gv to reselect
+   - Do another operation
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Format this data table
+(Use block mode to align and clean up)
+
+Name    |Age|City
+John    |25 |New York
+Jane    |30 |Los Angeles
+Bob     |22 |Chicago
+
+EXERCISE 2: Convert to HTML list
+(Use visual line and operations)
+
+Apple
+Banana
+Orange
+(Result: <li>Apple</li> etc.)
+
+EXERCISE 3: Comment/uncomment code
+(Use block visual mode)
+
+function one() {}
+function two() {}
+function three() {}
+function four() {}
+
+EXERCISE 4: Extract values
+(Use visual mode to copy just the values)
+
+const config = {
+    host: "localhost",
+    port: 3000,
+    database: "mydb"
+};
+
+===============================================================================
+VISUAL MODE TIPS
+===============================================================================
+
+1. Use 'o' in visual mode to jump to other end of selection
+2. Use 'O' in block mode to jump to other corner
+3. Combine with search: v/pattern to select until pattern
+4. Use marks: v'a to select from cursor to mark a
+5. Repeat visual selection size: gv
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+CHALLENGE 1: Create a markdown table
+(Use block mode to add | separators)
+
+Name     Age  City
+John     25   NYC
+Jane     30   LA
+
+CHALLENGE 2: Refactor variable names
+(Use visual mode to change all 'old' to 'new')
+
+let oldValue = 10;
+let oldData = [];
+let oldConfig = {};
+
+CHALLENGE 3: Format function calls
+(Add proper spacing using visual block)
+
+func(a,b,c)
+func(x,y,z)
+func(1,2,3)
+
+===============================================================================
+END OF LESSON 07
+===============================================================================
+Visual mode is your gateway to powerful multi-line editing!

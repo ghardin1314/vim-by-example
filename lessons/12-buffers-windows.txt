@@ -1,0 +1,282 @@
+===============================================================================
+LESSON 12: BUFFERS AND WINDOWS
+===============================================================================
+
+Vim can edit multiple files simultaneously using buffers, and display
+multiple views using windows. Master these for efficient multi-file editing.
+
+===============================================================================
+UNDERSTANDING BUFFERS
+===============================================================================
+
+A buffer is a file loaded into memory. One buffer per file.
+
+  :e file.txt    - edit file (load into buffer)
+  :ls or :buffers - list all buffers
+  :b {number}    - go to buffer number
+  :b {partial}   - go to buffer by partial name
+  :bn            - next buffer
+  :bp            - previous buffer
+  :bd            - delete (close) buffer
+  :bd!           - force delete buffer
+
+PRACTICE:
+1. :e lesson01.txt
+2. :e lesson02.txt
+3. :ls - see both buffers
+4. :b1 - go to first buffer
+5. :bn - cycle through
+
+===============================================================================
+BUFFER INDICATORS
+===============================================================================
+
+In :ls output:
+  % - current buffer
+  # - alternate buffer
+  a - active buffer
+  + - modified buffer
+  - - buffer with deleted lines
+  = - readonly buffer
+
+PRACTICE: Make changes and observe indicators
+1. Edit a file
+2. Make changes (don't save)
+3. :ls - see the + indicator
+4. :w - save
+5. :ls - + indicator gone
+
+===============================================================================
+WINDOWS (SPLITS)
+===============================================================================
+
+Windows are viewports into buffers.
+
+  :split or :sp  - horizontal split
+  :vsplit or :vsp - vertical split
+  :new           - new horizontal window
+  :vnew          - new vertical window
+  :close         - close current window
+  :only          - close all other windows
+
+Split with file:
+  :sp file.txt   - open file in horizontal split
+  :vsp file.txt  - open file in vertical split
+
+PRACTICE: Create splits
+1. :sp - horizontal split
+2. :vsp - vertical split in top window
+3. Create a layout with 3-4 windows
+
+===============================================================================
+WINDOW NAVIGATION
+===============================================================================
+
+  Ctrl-w h   - move to left window
+  Ctrl-w j   - move to window below
+  Ctrl-w k   - move to window above
+  Ctrl-w l   - move to right window
+  Ctrl-w w   - cycle through windows
+  Ctrl-w p   - go to previous window
+
+Shortcuts:
+  Ctrl-w Ctrl-w - same as Ctrl-w w
+  Ctrl-w Ctrl-j - same as Ctrl-w j
+
+PRACTICE: Navigate between windows
+1. Create 4 windows (2x2 grid)
+2. Practice moving in all directions
+3. Use Ctrl-w w to cycle
+
+===============================================================================
+WINDOW MANAGEMENT
+===============================================================================
+
+Resizing:
+  Ctrl-w =   - make all equal size
+  Ctrl-w _   - maximize height
+  Ctrl-w |   - maximize width
+  Ctrl-w +   - increase height
+  Ctrl-w -   - decrease height
+  Ctrl-w >   - increase width
+  Ctrl-w <   - decrease width
+  10 Ctrl-w + - increase height by 10
+
+Moving windows:
+  Ctrl-w H   - move window to far left
+  Ctrl-w J   - move window to bottom
+  Ctrl-w K   - move window to top
+  Ctrl-w L   - move window to far right
+  Ctrl-w r   - rotate windows
+  Ctrl-w x   - exchange with next
+
+PRACTICE: Arrange windows
+1. Create 3 splits
+2. Resize them
+3. Move them around
+4. Make them equal
+
+===============================================================================
+TABS (OPTIONAL)
+===============================================================================
+
+Tabs are collections of windows.
+
+  :tabnew        - new tab
+  :tabnew file   - new tab with file
+  :tabc          - close tab
+  :tabo          - close other tabs
+  :tabn or gt    - next tab
+  :tabp or gT    - previous tab
+  :tabs          - list tabs
+
+PRACTICE:
+1. :tabnew - create new tab
+2. :sp in new tab
+3. gt - switch between tabs
+
+===============================================================================
+PRACTICAL WORKFLOWS
+===============================================================================
+
+WORKFLOW 1: Compare files
+  :vsp file2.txt - open file2 next to file1
+  Ctrl-w h/l     - switch between them
+
+WORKFLOW 2: Reference and edit
+  :sp            - split horizontally
+  :b reference   - open reference file
+  Ctrl-w j       - back to editing
+
+WORKFLOW 3: Multiple related files
+  :e main.js
+  :vsp style.css
+  :sp index.html
+
+===============================================================================
+BUFFER/WINDOW COMMANDS
+===============================================================================
+
+  :ball      - open all buffers in windows
+  :sb {buf}  - split and open buffer
+  :vert sb   - vertical split buffer
+  :sbn       - split and next buffer
+  :sbp       - split and previous buffer
+
+Quick switching:
+  Ctrl-^ or Ctrl-6 - switch to alternate buffer
+
+PRACTICE:
+1. Open two files
+2. Use Ctrl-^ to toggle between them
+
+===============================================================================
+ADVANCED TECHNIQUES
+===============================================================================
+
+DIFF MODE:
+  vim -d file1 file2     - start in diff mode
+  :diffsplit file2       - diff with file2
+  :diffthis             - make current window part of diff
+  ]c                    - next difference
+  [c                    - previous difference
+  do                    - obtain difference
+  dp                    - put difference
+
+SPECIAL WINDOWS:
+  :help                 - help window
+  :copen               - quickfix window
+  :lopen               - location list
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Multi-file editing
+1. Open 3 lesson files in buffers
+2. Create split layout to see 2 at once
+3. Navigate and edit between them
+4. Save all with :wa
+
+EXERCISE 2: Code and test split
+1. Open a code file
+2. Split and open test file
+3. Arrange so code is left, test is right
+4. Make them equal width
+
+EXERCISE 3: Reference layout
+Create this layout:
+  +----------+----------+
+  | README   | main.js  |
+  +----------+----------+
+  |      config.js      |
+  +--------------------+
+
+===============================================================================
+BUFFER MANAGEMENT TIPS
+===============================================================================
+
+1. Hidden buffers:
+   :set hidden - allow hidden modified buffers
+
+2. Quick buffer switching:
+   :b# - alternate buffer
+   :b3 - buffer 3
+   :b main - buffer with 'main' in name
+
+3. Close multiple:
+   :bd 2 3 4 - close buffers 2, 3, 4
+   :%bd - close all buffers
+
+4. Save all:
+   :wa - write all modified buffers
+
+===============================================================================
+WINDOW TIPS
+===============================================================================
+
+1. Same file, different views:
+   :sp - split same file
+   Good for long files
+
+2. Scroll binding:
+   :set scrollbind
+   Windows scroll together
+
+3. Quick maximize/restore:
+   Ctrl-w _ then Ctrl-w =
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+CHALLENGE 1: Create IDE layout
+Set up:
+- File explorer left (narrow)
+- Main editor center (wide)
+- Terminal bottom (short)
+
+CHALLENGE 2: Diff workflow
+1. Open original file
+2. Make copy in new buffer
+3. Modify copy
+4. Use diff mode to compare
+
+CHALLENGE 3: Multi-file refactor
+1. Open 3 related files
+2. Set up convenient layout
+3. Make consistent changes across all
+
+===============================================================================
+COMMON GOTCHAS
+===============================================================================
+
+1. :q closes window, not Vim (unless last window)
+2. :bd closes buffer (file), not window
+3. Unsaved changes warning - use :set hidden
+4. Lost in windows? Use :only to reset
+
+===============================================================================
+END OF LESSON 12
+===============================================================================
+Buffers and windows enable powerful multi-file workflows!

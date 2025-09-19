@@ -1,0 +1,317 @@
+===============================================================================
+LESSON 14: REGISTERS
+===============================================================================
+
+Registers are Vim's clipboard system - but much more powerful. Think of them
+as multiple clipboards you can use simultaneously.
+
+===============================================================================
+VIEWING REGISTERS
+===============================================================================
+
+  :reg or :registers - show all registers
+  :reg a b c        - show specific registers
+  "ap               - paste from register a (in normal mode)
+  Ctrl-r a          - paste from register a (in insert mode)
+
+PRACTICE: View your registers
+1. :reg - see what's currently stored
+2. Notice different registers have different content
+
+===============================================================================
+NAMED REGISTERS
+===============================================================================
+
+  "a through "z - named registers (lowercase)
+  "A through "Z - append to registers (uppercase)
+
+  "ayy  - yank line into register a
+  "Add  - delete line and APPEND to register a
+  "ap   - paste from register a
+
+PRACTICE: Use named registers
+
+  Line 1 - yank to register a ("ayy)
+  Line 2 - yank to register b ("byy)
+  Line 3 - yank to register c ("cyy)
+
+  Now paste: "ap "bp "cp in any order
+
+EXERCISE: Build a collection
+
+  "ayy on this line
+  "Ayy on this line too (appends!)
+  "ap pastes both lines
+
+===============================================================================
+SPECIAL REGISTERS
+===============================================================================
+
+  "" - unnamed register (default)
+  "0 - yank register (last yank)
+  "1-"9 - delete registers (history)
+  "- - small delete register
+  ". - last inserted text
+  "% - current filename
+  ": - last command
+  "/ - last search pattern
+  "* or "+ - system clipboard
+
+PRACTICE: Explore special registers
+
+  1. Yank this line (goes to "0)
+  2. Delete this line (goes to "1)
+  3. Type :reg 0 1 to see them
+  4. "%p will paste current filename
+
+===============================================================================
+THE UNNAMED REGISTER ""
+===============================================================================
+
+Default for all yank/delete/change operations:
+
+  yy  equals  ""yy
+  dd  equals  ""dd
+  p   equals  ""p
+
+PRACTICE: Understand default behavior
+
+  Delete this line (dd)
+  Yank this line (yy)
+  Check :reg " to see it changed
+
+===============================================================================
+THE YANK REGISTER "0
+===============================================================================
+
+Only yanks go here, not deletes!
+
+PRACTICE: The "0 advantage
+
+  1. Yank this important line (yy)
+  2. Delete this junk line (dd)
+  3. "0p still pastes the important line!
+  4. p would paste the deleted line
+
+This is why "0 is valuable - preserves yanks
+
+===============================================================================
+DELETE REGISTERS "1-"9
+===============================================================================
+
+Automatic delete history:
+  "1 - most recent delete
+  "2 - second most recent
+  ...
+  "9 - ninth most recent
+
+PRACTICE: Delete history
+
+  Delete line 1 (dd)
+  Delete line 2 (dd)
+  Delete line 3 (dd)
+
+  Now: "1p "2p "3p pastes them in reverse order
+
+===============================================================================
+SYSTEM CLIPBOARD
+===============================================================================
+
+  "*  - X11 selection (Linux)
+  "+  - System clipboard
+
+On Mac/Windows, both usually map to system clipboard
+
+  "*yy  - yank line to system clipboard
+  "+p   - paste from system clipboard
+  :%y+  - copy entire file to clipboard
+
+PRACTICE:
+1. "*yy this line
+2. Paste in another application
+3. Copy from another app
+4. "+p to paste here:
+
+===============================================================================
+READ-ONLY REGISTERS
+===============================================================================
+
+  ". - last inserted text
+  "% - current filename
+  ": - last command
+  "/ - last search
+  "# - alternate filename
+
+PRACTICE:
+1. Insert some text, then ".p to paste it
+2. "%p to paste current filename:
+3. Search for something (/word), then "/p:
+
+===============================================================================
+REGISTER IN INSERT MODE
+===============================================================================
+
+  Ctrl-r {reg} - paste register in insert mode
+  Ctrl-r "     - paste unnamed register
+  Ctrl-r 0     - paste yank register
+  Ctrl-r %     - paste filename
+
+PRACTICE: Insert mode pasting
+1. Yank a word
+2. Enter insert mode
+3. Type: The word is Ctrl-r 0
+
+===============================================================================
+EXPRESSION REGISTER "=
+===============================================================================
+
+Evaluate expressions:
+
+  "=5*5<CR>p     - pastes 25
+  "=&paste<CR>p  - pastes option value
+
+In insert mode:
+  Ctrl-r =5+5<CR> - inserts 10
+
+PRACTICE: Do math in Vim
+
+  Calculate: 17 * 23 = Ctrl-r =17*23<CR>
+  Current line: Ctrl-r =line('.')<CR>
+
+===============================================================================
+BLACK HOLE REGISTER "_
+===============================================================================
+
+Delete without affecting registers:
+
+  "_dd - truly delete line
+  "_dw - truly delete word
+
+PRACTICE: Preserve your registers
+
+  1. Yank this important line
+  2. "_dd this line (won't overwrite)
+  3. p still pastes important line
+
+===============================================================================
+PRACTICAL REGISTER WORKFLOWS
+===============================================================================
+
+WORKFLOW 1: Multiple pastes
+  "ayy  - save template to 'a'
+  "byy  - save data to 'b'
+  Use "ap and "bp throughout file
+
+WORKFLOW 2: Collect and paste
+  "ayy  - first item
+  "Ayy  - append second
+  "Ayy  - append third
+  "ap   - paste all
+
+WORKFLOW 3: Swap text
+  "adaw - delete word to 'a'
+  Move to another word
+  viwp  - select word and paste
+  Move back
+  "ap   - paste original
+
+===============================================================================
+MACRO REGISTERS
+===============================================================================
+
+Macros are stored in registers!
+
+  qa(commands)q - record to 'a'
+  @a           - play macro
+  "ap          - paste macro as text
+  "ayy         - yank line as macro
+
+PRACTICE: Edit a macro
+1. Record: qaI//<ESC>q
+2. "ap to see it
+3. Edit it
+4. "ayy to save back
+
+===============================================================================
+ADVANCED TECHNIQUES
+===============================================================================
+
+TECHNIQUE 1: Register execution
+  "zyy  - yank line to 'z'
+  @z    - execute line as command
+
+TECHNIQUE 2: Append collection
+  :let @a=''  - clear register
+  "Ayy        - append lines
+  "Ayw        - append words
+
+TECHNIQUE 3: Register modification
+  :let @a='new content'
+  :let @a=@a.'append'
+
+===============================================================================
+PRACTICAL EXERCISES
+===============================================================================
+
+EXERCISE 1: Multi-clipboard workflow
+  Copy these to different registers and rearrange:
+
+  Part C
+  Part A
+  Part B
+
+  Result: Part A, Part B, Part C
+
+EXERCISE 2: Build from pieces
+  "ayy: function
+  "byy: (params)
+  "cyy: { body }
+
+  Combine with "ap"bp"cp
+
+EXERCISE 3: Preserve and restore
+  1. Yank important data
+  2. Do multiple deletes
+  3. Still paste original with "0p
+
+===============================================================================
+CHALLENGES
+===============================================================================
+
+CHALLENGE 1: Swap paragraphs
+Use registers to swap these:
+
+Paragraph 2
+Second paragraph content
+
+Paragraph 1
+First paragraph content
+
+CHALLENGE 2: Create numbered list
+Use expression register:
+- Item (use "=1<CR>p)
+- Item (use "=2<CR>p)
+- Item (continue...)
+
+CHALLENGE 3: Collect and format
+Collect these values into one line:
+  value1
+  value2
+  value3
+Result: [value1, value2, value3]
+
+===============================================================================
+REGISTER TIPS
+===============================================================================
+
+1. Use "0p when deleting and pasting
+2. Named registers persist across sessions
+3. Uppercase appends, lowercase replaces
+4. "+ for system clipboard integration
+5. "_ for true deletion
+6. View specific: :reg a b c
+
+===============================================================================
+END OF LESSON 14
+===============================================================================
+Registers give you unlimited clipboards - use them!
