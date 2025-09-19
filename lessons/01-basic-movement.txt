@@ -41,8 +41,11 @@ COMMANDS TO PRACTICE:
 TRY IT: Navigate through this sentence word by word.
 The quick brown fox jumps over the lazy dog.
 
-PRACTICE: Use w, e, b to fix the spacing in this line:
-The    quick     brown    fox     jumps    over    the    lazy    dog.
+PRACTICE: Navigate to each X using the indicated command:
+Start here -> The quick browX fox jumps oveX the lazy Xog.
+              (use 'e' to reach the X after 'brow')
+              (use 'w' then 'e' to reach the X after 'ove')
+              (use 'b' from the end to reach the X in 'Xog')
 
 -------------------------------------------------------------------------------
 LINE NAVIGATION
@@ -109,6 +112,62 @@ CHALLENGES
 3. Jump between the start and end of different lines
 4. Count how many times you can move from top to bottom of file in 10 seconds
 
+===============================================================================
+FINAL CHALLENGE: FLOOR IS LAVA!
+===============================================================================
+
+Navigate from START to GOAL by landing ONLY on the O characters.
+The dots (.) are lava - don't land on them! Plan your route using:
+- hjkl for precise movement
+- w/b/e for word jumps
+- 0/^/$ for line navigation
+- number+movement for longer jumps (like 5j or 3w)
+
+    START
+      O...............................................................
+      ..........................O.....................................
+      ................................................................
+      ....O...................O.....O.................................
+      ................................................................
+      .........O.................................O....................
+      ................................................................
+      ..................O.................O...........................
+      ................................................................
+      .............................O..................................
+      ................................................................
+      O...............................O...............................
+      ................................................................
+      .................O..............................O...............
+      ................................................................
+      .....................................O..........................
+      ................................................................
+      ..........................................O.....................
+      ................................................................
+      .................................................O..............
+                                                              GOAL
+
+ROUTE HINTS:
+- From START use j to reach first O
+- Use w and $ to reach O's at end of lines
+- Use combinations like 3j to jump multiple lines
+- Remember 0 takes you to line start
+- Count carefully - one wrong move and you're in lava!
+
+===============================================================================
+ADVANCED FLOOR IS LAVA: Word Jump Edition
+===============================================================================
+
+Navigate from START to END using ONLY word movements (w/e/b) and line jumps.
+Land only on words that begin with capital letters!
+
+START Here jump to the First word then Skip over to Next point and Beyond
+that move to Another checkpoint before you Travel past words to Reach more
+Capitals along the way but mind the gaps as you Navigate through Great
+valleys to Journey toward your Ultimate destination at the very END
+
+Path: START -> First -> Skip -> Next -> Beyond -> Another -> Travel ->
+      Reach -> Capitals -> Navigate -> Great -> Journey -> Ultimate -> END
+
 Remember: The goal is to build muscle memory. Practice until these movements
 feel natural!
 
@@ -116,3 +175,9 @@ feel natural!
 END OF LESSON 01
 ===============================================================================
 When you're comfortable with these movements, proceed to lesson 02!
+
+NOTE: To exit Vim and save your practice:
+- Press ESC (to ensure you're in normal mode)
+- Type :wq and press Enter (this saves and quits)
+- Or type :q! and press Enter (quit without saving)
+We'll cover this in detail in lesson 02!
